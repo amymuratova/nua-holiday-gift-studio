@@ -70,29 +70,56 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-nua-statue: var(--nua-statue);
+  --color-nua-dark: var(--nua-dark);
+  --color-nua-skin: var(--nua-skin);
+  --color-nua-stone: var(--nua-stone);
+  --color-nua-baroque: var(--nua-baroque);
+  --color-nua-lipstick: var(--nua-lipstick);
+  --color-nua-aquamarine: var(--nua-aquamarine);
+  --color-nua-dawn: var(--nua-dawn);
+  --color-nua-lemon: var(--nua-lemon);
+  --color-nua-renaissance: var(--nua-renaissance);
+  --color-nua-rose: var(--nua-rose);
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-serif: "Alegreya", Georgia, serif;
+  --font-hand: "Beth Ellen", "Marck Script", cursive;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.5rem;
+  /* Official NUA Brand Palette in OKLCH */
+  --nua-statue: oklch(0.952 0.009 92);       /* #F1EFE8 STATUE WHITE */
+  --nua-dark: oklch(0.264 0.008 18);         /* #292323 DARK MATTER */
+  --nua-skin: oklch(0.822 0.036 52);         /* #DAC1B1 SKIN */
+  --nua-stone: oklch(0.625 0.007 18);        /* #8C8787 STONE */
+  --nua-baroque: oklch(0.395 0.095 24);      /* #742E2C BAROQUE */
+  --nua-lipstick: oklch(0.515 0.168 24);     /* #B63331 LIPSTICK */
+  --nua-aquamarine: oklch(0.802 0.056 212);  /* #98CAD5 AQUAMARINE */
+  --nua-dawn: oklch(0.405 0.082 252);        /* #2A4971 DAWN SKY */
+  --nua-lemon: oklch(0.905 0.125 112);       /* #DEE887 LEMON ZEST */
+  --nua-renaissance: oklch(0.648 0.055 154); /* #739C80 RENAISSANCE */
+  --nua-rose: oklch(0.768 0.052 355);        /* #D4A6B1 DUSTY ROSE */
+
+  --background: var(--nua-statue);
+  --foreground: var(--nua-dark);
+  --card: oklch(0.976 0.006 90);
+  --card-foreground: var(--nua-dark);
+  --popover: oklch(0.976 0.006 90);
+  --popover-foreground: var(--nua-dark);
+  --primary: var(--nua-dark);
+  --primary-foreground: var(--nua-statue);
+  --secondary: var(--nua-skin);
+  --secondary-foreground: var(--nua-dark);
+  --muted: oklch(0.916 0.011 84);
+  --muted-foreground: var(--nua-stone);
+  --accent: var(--nua-baroque);
+  --accent-foreground: var(--nua-statue);
+  --destructive: var(--nua-lipstick);
+  --destructive-foreground: var(--nua-statue);
+  --border: oklch(0.865 0.013 78);
+  --input: oklch(0.865 0.013 78);
+  --ring: var(--nua-baroque);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +179,49 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Tactile 3D gift card flip and gallery paper grain */
+.nua-card-scene {
+  perspective: 1600px;
+}
+
+.nua-card-flipper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nua-card-flipper[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.nua-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow:
+    0 24px 48px -20px oklch(0.264 0.008 18 / 0.34),
+    0 6px 16px -6px oklch(0.264 0.008 18 / 0.16);
+}
+
+.nua-card-back {
+  transform: rotateY(180deg);
+}
+
+@media print {
+  body {
+    background: var(--nua-statue);
+  }
+  .no-print {
+    display: none !important;
   }
 }
