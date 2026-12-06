@@ -60,7 +60,7 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
   christmas: {
     id: "christmas",
     tabLabel: "Christmas",
-    seasonLabel: "CHRISTMAS EDITION · 2026",
+    seasonLabel: "Merry Christmas",
     cardHeadline: "Gift of art & feeling",
     poeticLine: "something soft is still something real",
     defaultNote: "May beauty find you in quiet moments.",
@@ -83,7 +83,7 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
   newyear: {
     id: "newyear",
     tabLabel: "New Year",
-    seasonLabel: "NEW YEAR EDITION · 2027",
+    seasonLabel: "Happy New Year",
     cardHeadline: "Change the space. Change the year.",
     poeticLine: "a new study in sensation",
     defaultNote: "For a year filled with light, art and stillness.",

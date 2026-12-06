@@ -85,7 +85,7 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = edition.frontAccentHex;
     ctx.font = '600 28px "Source Sans 3", sans-serif';
-    ctx.fillText(edition.seasonLabel, 112, 134);
+    ctx.fillText(edition.seasonLabel.toUpperCase(), 112, 134);
 
     ctx.fillStyle = "#F1EFE8";
     ctx.font = '500 186px "Alegreya", Georgia, serif';
@@ -143,7 +143,7 @@ export async function downloadGiftCardPng(
     ctx.textAlign = "right";
     ctx.fillStyle = edition.backAccentHex;
     ctx.font = '600 26px "Source Sans 3", sans-serif';
-    ctx.fillText(edition.seasonLabel, CARD_W - 116, 148);
+    ctx.fillText(edition.seasonLabel.toUpperCase(), CARD_W - 116, 148);
     ctx.fillStyle = edition.backTextHex;
     ctx.font = '500 66px "Alegreya", Georgia, serif';
     ctx.fillText(formatEuro(state.amount), CARD_W - 116, 222);
