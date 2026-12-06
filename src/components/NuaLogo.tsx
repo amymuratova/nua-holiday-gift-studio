@@ -1,4 +1,19 @@
+import nuaCommunitySvg from "@/assets/logos/nua-community.svg?raw";
+import nuaGallerySvg from "@/assets/logos/nua-gallery.svg?raw";
+import nuaMainSvg from "@/assets/logos/nua-main.svg?raw";
+import nuaStoreSvg from "@/assets/logos/nua-store.svg?raw";
 import { NUA_SUB_BRANDS, type NuaSubBrandId } from "@/lib/nua-cards";
+
+const LOGO_SVG_MAP: Record<NuaSubBrandId, string> = {
+  main: nuaMainSvg,
+  gallery: nuaGallerySvg,
+  store: nuaStoreSvg,
+  community: nuaCommunitySvg,
+};
+
+export function getNuaLogoSvg(subBrand: NuaSubBrandId, fillHex: string): string {
+  return LOGO_SVG_MAP[subBrand].replaceAll('fill="currentColor"', `fill="${fillHex}"`);
+}
 
 interface NuaLogoProps {
   subBrand?: NuaSubBrandId;
@@ -7,30 +22,24 @@ interface NuaLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { word: "text-2xl", sub: "text-[11px] -mt-1.5" },
-  md: { word: "text-4xl", sub: "text-sm -mt-2" },
-  lg: { word: "text-5xl sm:text-[3.4rem]", sub: "text-base sm:text-lg -mt-2.5" },
+  sm: { main: "h-5", sub: "h-9" },
+  md: { main: "h-8", sub: "h-12" },
+  lg: { main: "h-10 sm:h-12", sub: "h-16 sm:h-[5.25rem]" },
 } as const;
 
 export function NuaLogo({ subBrand = "main", size = "md", className = "" }: NuaLogoProps) {
   const brand = NUA_SUB_BRANDS.find((item) => item.id === subBrand);
-  const styles = SIZE_MAP[size];
+  const heightClass = subBrand === "main" ? SIZE_MAP[size].main : SIZE_MAP[size].sub;
+  const rawSvg = LOGO_SVG_MAP[subBrand].replace(
+    "<svg ",
+    `<svg class="${heightClass} w-auto block" role="img" aria-label="${brand?.label ?? "nua."}" `,
+  );
 
   return (
-    <div className={`inline-flex flex-col items-start leading-none select-none ${className}`}>
-      <span
-        className={`font-serif font-medium tracking-[-0.04em] leading-[0.86] ${styles.word}`}
-        aria-label={brand?.label ?? "nua."}
-      >
-        nua
-        <span className="inline-block translate-x-[-0.04em] font-serif">.</span>
-      </span>
-      {brand?.subtitle ? (
-        <span className={`font-hand pl-2 tracking-normal leading-tight ${styles.sub}`}>
-          {brand.subtitle}
-        </span>
-      ) : null}
-    </div>
+    <div
+      className={`inline-flex items-center leading-none select-none ${className}`}
+      dangerouslySetInnerHTML={{ __html: rawSvg }}
+    />
   );
 }
 

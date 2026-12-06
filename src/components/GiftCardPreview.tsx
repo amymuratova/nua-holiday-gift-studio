@@ -32,11 +32,8 @@ export function GiftCardFront({ state }: { state: GiftCardState }) {
               isChristmas ? "text-nua-lemon" : "text-nua-aquamarine"
             }`}
           >
-            {edition.seasonLabel}
-          </p>
-          <span className="text-[10px] tracking-[0.16em] uppercase text-nua-statue/75 sm:text-xs">
             GIFT CARD
-          </span>
+          </p>
         </div>
 
         <div className="max-w-[66%] space-y-2 sm:space-y-3">
@@ -55,9 +52,6 @@ export function GiftCardFront({ state }: { state: GiftCardState }) {
               {formatEuro(state.amount)}
             </p>
           </div>
-          <p className="text-right text-[10px] tracking-[0.06em] text-nua-statue/75 sm:text-xs">
-            Barcelona · nua.art
-          </p>
         </div>
       </div>
     </div>
@@ -89,9 +83,6 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
               }`}
             >
               {edition.seasonLabel}
-            </p>
-            <p className="font-serif text-xl font-medium leading-tight sm:text-2xl">
-              {formatEuro(state.amount)}
             </p>
           </div>
         </div>
@@ -141,7 +132,7 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
         >
           <div className="opacity-65">
             <p>Originals · prints · gifts · lifestyle objects</p>
-            <p>Carrer de la Lluna 18, Barcelona · nua.art</p>
+            <p>Carrer del Brosolí, 6, Barcelona · artbynua.com</p>
           </div>
           <div className="shrink-0 text-right">
             <p className="font-semibold tracking-[0.14em]">{state.cardCode}</p>

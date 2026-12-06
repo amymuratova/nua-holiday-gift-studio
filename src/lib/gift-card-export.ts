@@ -1,6 +1,6 @@
+import { getNuaLogoSvg } from "@/components/NuaLogo";
 import {
   HOLIDAY_EDITIONS,
-  NUA_SUB_BRANDS,
   formatEuro,
   type GiftCardState,
 } from "@/lib/nua-cards";
@@ -16,6 +16,11 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     img.onerror = () => reject(new Error("Не удалось загрузить иллюстрацию карты"));
     img.src = src;
   });
+}
+
+function loadSvgImage(svgMarkup: string): Promise<HTMLImageElement> {
+  const encoded = encodeURIComponent(svgMarkup);
+  return loadImage(`data:image/svg+xml;charset=utf-8,${encoded}`);
 }
 
 function drawWrappedText(
@@ -62,7 +67,6 @@ export async function downloadGiftCardPng(
   await document.fonts.ready;
 
   const edition = HOLIDAY_EDITIONS[state.edition];
-  const subBrand = NUA_SUB_BRANDS.find((b) => b.id === state.subBrand);
   const canvas = document.createElement("canvas");
   canvas.width = CARD_W;
   canvas.height = CARD_H;
@@ -71,6 +75,7 @@ export async function downloadGiftCardPng(
 
   if (side === "front") {
     const img = await loadImage(edition.artwork);
+    const logoImg = await loadSvgImage(getNuaLogoSvg(state.subBrand, "#F1EFE8"));
     const scale = Math.max(CARD_W / img.width, CARD_H / img.height);
     const drawW = img.width * scale;
     const drawH = img.height * scale;
@@ -85,21 +90,15 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = edition.frontAccentHex;
     ctx.font = '600 28px "Source Sans 3", sans-serif';
-    ctx.fillText(edition.seasonLabel.toUpperCase(), 112, 134);
+    ctx.fillText("GIFT CARD", 112, 134);
 
-    ctx.fillStyle = "#F1EFE8";
-    ctx.font = '500 186px "Alegreya", Georgia, serif';
-    ctx.fillText("nua.", 104, 480);
-
-    if (subBrand?.subtitle) {
-      ctx.fillStyle = edition.frontAccentHex;
-      ctx.font = '400 50px "Beth Ellen", cursive';
-      ctx.fillText(subBrand.subtitle, 224, 542);
-    }
+    const logoTargetH = state.subBrand === "main" ? 156 : 250;
+    const logoTargetW = (logoImg.width / logoImg.height) * logoTargetH;
+    ctx.drawImage(logoImg, 112, state.subBrand === "main" ? 380 : 340, logoTargetW, logoTargetH);
 
     ctx.fillStyle = "rgba(241, 239, 232, 0.88)";
     ctx.font = 'italic 400 44px "Alegreya", Georgia, serif';
-    ctx.fillText(edition.poeticLine, 112, 670);
+    ctx.fillText(edition.poeticLine, 112, 665);
 
     ctx.strokeStyle = "rgba(241, 239, 232, 0.28)";
     ctx.lineWidth = 2;
@@ -110,18 +109,13 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = "rgba(241, 239, 232, 0.72)";
     ctx.font = '600 26px "Source Sans 3", sans-serif';
-    ctx.fillText("GIFT CARD", 112, 926);
+    ctx.fillText(edition.cardHeadline.toUpperCase(), 112, 926);
 
     ctx.fillStyle = "#F1EFE8";
     ctx.font = '500 84px "Alegreya", Georgia, serif';
     ctx.fillText(formatEuro(state.amount), 112, 1020);
-
-    ctx.fillStyle = "rgba(241, 239, 232, 0.72)";
-    ctx.font = '400 26px "Source Sans 3", sans-serif';
-    ctx.textAlign = "right";
-    ctx.fillText("Carrer de la Lluna 18, Barcelona · nua.art", CARD_W - 112, 1014);
-    ctx.textAlign = "left";
   } else {
+    const logoImg = await loadSvgImage(getNuaLogoSvg(state.subBrand, edition.backTextHex));
     ctx.fillStyle = edition.backBgHex;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
@@ -130,23 +124,14 @@ export async function downloadGiftCardPng(
     ctx.lineWidth = 3;
     ctx.strokeRect(56, 56, CARD_W - 112, CARD_H - 112);
 
-    ctx.fillStyle = edition.backTextHex;
-    ctx.font = '500 96px "Alegreya", Georgia, serif';
-    ctx.fillText("nua.", 116, 178);
-
-    if (subBrand?.subtitle) {
-      ctx.fillStyle = edition.backAccentHex;
-      ctx.font = '400 32px "Beth Ellen", cursive';
-      ctx.fillText(subBrand.subtitle, 184, 222);
-    }
+    const backLogoH = state.subBrand === "main" ? 72 : 124;
+    const backLogoW = (logoImg.width / logoImg.height) * backLogoH;
+    ctx.drawImage(logoImg, 116, 114, backLogoW, backLogoH);
 
     ctx.textAlign = "right";
     ctx.fillStyle = edition.backAccentHex;
     ctx.font = '600 26px "Source Sans 3", sans-serif';
     ctx.fillText(edition.seasonLabel.toUpperCase(), CARD_W - 116, 148);
-    ctx.fillStyle = edition.backTextHex;
-    ctx.font = '500 66px "Alegreya", Georgia, serif';
-    ctx.fillText(formatEuro(state.amount), CARD_W - 116, 222);
     ctx.textAlign = "left";
 
     const mutedInk =
@@ -187,7 +172,7 @@ export async function downloadGiftCardPng(
     ctx.fillStyle = mutedInk;
     ctx.font = '400 26px "Source Sans 3", sans-serif';
     ctx.fillText("Valid for originals, prints, lifestyle objects & events.", 116, 956);
-    ctx.fillText("Carrer de la Lluna 18, Barcelona · nua.art · @artbynua", 116, 998);
+    ctx.fillText("Carrer del Brosolí, 6, Barcelona · artbynua.com · @artbynua", 116, 998);
 
     ctx.textAlign = "right";
     ctx.fillStyle = edition.backTextHex;
