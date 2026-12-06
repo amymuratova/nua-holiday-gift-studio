@@ -81,18 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "nua. — Праздничные подарочные карты" },
+      { title: "nua. — Holiday Gift Cards" },
       {
         name: "description",
         content:
-          "Дизайн рождественской и новогодней подарочных карт для галереи и концепт-стора nua.",
+          "Christmas and New Year gift cards for nua. Art Gallery & Concept Store in Barcelona.",
       },
       { name: "author", content: "nua." },
-      { property: "og:title", content: "nua. — Праздничные подарочные карты" },
+      { property: "og:title", content: "nua. — Holiday Gift Cards" },
       {
         property: "og:description",
         content:
-          "Дизайн рождественской и новогодней подарочных карт для галереи и концепт-стора nua.",
+          "Christmas and New Year gift cards for nua. Art Gallery & Concept Store in Barcelona.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -120,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>

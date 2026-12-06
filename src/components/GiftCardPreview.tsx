@@ -1,23 +1,22 @@
 import { NuaHandFlourish, NuaLogo } from "@/components/NuaLogo";
-import { CARD_LABELS, HOLIDAY_EDITIONS, formatEuro, type GiftCardState } from "@/lib/nua-cards";
+import { HOLIDAY_EDITIONS, formatEuro, type GiftCardState } from "@/lib/nua-cards";
 
 interface GiftCardPreviewProps {
   state: GiftCardState;
   flipped: boolean;
+  flipAriaLabel: string;
   onToggleFlip: () => void;
 }
 
 export function GiftCardFront({ state }: { state: GiftCardState }) {
   const edition = HOLIDAY_EDITIONS[state.edition];
-  const copy = edition.copy[state.language];
-  const labels = CARD_LABELS[state.language];
   const isChristmas = state.edition === "christmas";
 
   return (
     <div className="relative h-full w-full overflow-hidden rounded-2xl bg-nua-dark text-nua-statue">
       <img
         src={edition.artwork}
-        alt={`${edition.tabLabel} — иллюстрация подарочной карты nua.`}
+        alt={`${edition.tabLabel} — nua. gift card artwork`}
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div
@@ -34,21 +33,21 @@ export function GiftCardFront({ state }: { state: GiftCardState }) {
               isChristmas ? "text-nua-lemon" : "text-nua-aquamarine"
             }`}
           >
-            {labels.giftCard}
+            GIFT CARD
           </p>
         </div>
 
         <div className="max-w-[66%] space-y-2 sm:space-y-3">
           <NuaLogo subBrand={state.subBrand} size="lg" className="text-nua-statue" />
           <p className="font-serif text-sm italic leading-snug text-nua-statue/90 sm:text-lg">
-            {copy.poeticLine}
+            {edition.poeticLine}
           </p>
         </div>
 
         <div className="flex items-end justify-between gap-3 border-t border-nua-statue/25 pt-3 sm:pt-4">
           <div>
             <p className="text-[9px] font-medium tracking-[0.2em] uppercase text-nua-statue/70 sm:text-[11px]">
-              {copy.cardHeadline}
+              {edition.cardHeadline}
             </p>
             <p className="font-serif text-2xl font-medium leading-none tracking-tight text-nua-statue sm:text-4xl">
               {formatEuro(state.amount)}
@@ -62,10 +61,8 @@ export function GiftCardFront({ state }: { state: GiftCardState }) {
 
 export function GiftCardBack({ state }: { state: GiftCardState }) {
   const edition = HOLIDAY_EDITIONS[state.edition];
-  const copy = edition.copy[state.language];
-  const labels = CARD_LABELS[state.language];
   const isChristmas = state.edition === "christmas";
-  const noteText = state.note.trim() || copy.defaultNote;
+  const noteText = state.note.trim() || edition.defaultNote;
 
   return (
     <div
@@ -86,7 +83,7 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
                 isChristmas ? "text-nua-baroque" : "text-nua-aquamarine"
               }`}
             >
-              {copy.seasonLabel}
+              {edition.seasonLabel}
             </p>
           </div>
         </div>
@@ -97,9 +94,7 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
               isChristmas ? "border-nua-dark/20" : "border-nua-statue/20"
             }`}
           >
-            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">
-              {labels.to}
-            </p>
+            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">To</p>
             <p className="truncate font-serif text-sm font-medium sm:text-lg">
               {state.recipient.trim() || "—"}
             </p>
@@ -109,9 +104,7 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
               isChristmas ? "border-nua-dark/20" : "border-nua-statue/20"
             }`}
           >
-            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">
-              {labels.from}
-            </p>
+            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">From</p>
             <p className="truncate font-serif text-sm font-medium sm:text-lg">
               {state.sender.trim() || "—"}
             </p>
@@ -139,14 +132,12 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
           }`}
         >
           <div className="opacity-65">
-            <p>{labels.validFor}</p>
+            <p>Originals · prints · gifts · lifestyle objects</p>
             <p>Carrer del Brosolí, 6, Barcelona · artbynua.com</p>
           </div>
           <div className="shrink-0 text-right">
             <p className="font-semibold tracking-[0.14em]">{state.cardCode}</p>
-            <p className="text-[8px] tracking-[0.16em] uppercase opacity-55">
-              {labels.voucherCode}
-            </p>
+            <p className="text-[8px] tracking-[0.16em] uppercase opacity-55">Voucher Code</p>
           </div>
         </div>
       </div>
@@ -154,13 +145,18 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
   );
 }
 
-export function GiftCardPreview({ state, flipped, onToggleFlip }: GiftCardPreviewProps) {
+export function GiftCardPreview({
+  state,
+  flipped,
+  flipAriaLabel,
+  onToggleFlip,
+}: GiftCardPreviewProps) {
   return (
     <div className="nua-card-scene w-full">
       <button
         type="button"
         onClick={onToggleFlip}
-        aria-label={flipped ? "Показать лицевую сторону карты" : "Показать оборотную сторону карты"}
+        aria-label={flipAriaLabel}
         className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-2xl"
       >
         <div className="nua-card-flipper" data-flipped={flipped ? "true" : "false"}>

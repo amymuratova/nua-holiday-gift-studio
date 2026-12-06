@@ -5,22 +5,7 @@ export type HolidayEditionId = "christmas" | "newyear";
 
 export type NuaSubBrandId = "main" | "gallery" | "store" | "community";
 
-export type CardLanguage = "en" | "es";
-
-export interface EditionCopy {
-  seasonLabel: string;
-  cardHeadline: string;
-  poeticLine: string;
-  defaultNote: string;
-}
-
-export interface CardLabels {
-  giftCard: string;
-  to: string;
-  from: string;
-  validFor: string;
-  voucherCode: string;
-}
+export type SiteLanguage = "en" | "es";
 
 export interface NuaSubBrand {
   id: NuaSubBrandId;
@@ -37,7 +22,10 @@ export interface PaletteSwatch {
 export interface HolidayEdition {
   id: HolidayEditionId;
   tabLabel: string;
-  copy: Record<CardLanguage, EditionCopy>;
+  seasonLabel: string;
+  cardHeadline: string;
+  poeticLine: string;
+  defaultNote: string;
   moodLabel: string;
   artwork: string;
   codePrefix: string;
@@ -52,7 +40,6 @@ export interface HolidayEdition {
 export interface GiftCardState {
   edition: HolidayEditionId;
   subBrand: NuaSubBrandId;
-  language: CardLanguage;
   amount: number;
   recipient: string;
   sender: string;
@@ -60,27 +47,73 @@ export interface GiftCardState {
   cardCode: string;
 }
 
-export const CARD_LANGUAGES: { id: CardLanguage; label: string }[] = [
-  { id: "en", label: "English" },
-  { id: "es", label: "Español" },
-];
-
-export const CARD_LABELS: Record<CardLanguage, CardLabels> = {
+export const SITE_COPY = {
   en: {
-    giftCard: "GIFT CARD",
-    to: "To",
-    from: "From",
-    validFor: "Originals · prints · gifts · lifestyle objects",
-    voucherCode: "Voucher Code",
+    headerTag: "Holiday Gift Cards · 2026 / 2027",
+    tabs: { christmas: "Christmas", newyear: "New Year" },
+    titles: { christmas: "Christmas Gift Card", newyear: "New Year Gift Card" },
+    frontLabel: "Front",
+    backLabel: "Back",
+    showFront: "Show front",
+    showBack: "Show back",
+    flipToFrontAria: "Show front of card",
+    flipToBackAria: "Show back of card",
+    downloadFront: "Download front PNG",
+    downloadBack: "Download back PNG",
+    saving: "Saving…",
+    print: "Print / PDF",
+    bothEditions: "Both holiday editions",
+    panelTitle: "Personalize your card",
+    panelSubtitle: "Choose the brand lockup, amount, and note — changes appear live on the card.",
+    brandLabel: "Brand lockup",
+    amountLabel: "Amount (€)",
+    customAmountPlaceholder: "Custom amount (10–5000)",
+    recipientLabel: "To",
+    recipientPlaceholder: "Recipient name",
+    senderLabel: "From",
+    senderPlaceholder: "Your name",
+    noteLabel: "Handwritten note (back)",
+    notePlaceholder: "Warm words for the recipient…",
+    errors: {
+      empty: "Enter a card amount",
+      invalid: "Enter a whole number without symbols",
+      range: (min: number, max: number) => `Amount must be between €${min} and €${max}`,
+    },
   },
   es: {
-    giftCard: "TARJETA REGALO",
-    to: "Para",
-    from: "De",
-    validFor: "Originales · láminas · regalos · objetos de diseño",
-    voucherCode: "Código de tarjeta",
+    headerTag: "Tarjetas Regalo · 2026 / 2027",
+    tabs: { christmas: "Navidad", newyear: "Año Nuevo" },
+    titles: { christmas: "Tarjeta Regalo de Navidad", newyear: "Tarjeta Regalo de Año Nuevo" },
+    frontLabel: "Anverso",
+    backLabel: "Reverso",
+    showFront: "Ver anverso",
+    showBack: "Ver reverso",
+    flipToFrontAria: "Ver el anverso de la tarjeta",
+    flipToBackAria: "Ver el reverso de la tarjeta",
+    downloadFront: "Descargar anverso PNG",
+    downloadBack: "Descargar reverso PNG",
+    saving: "Guardando…",
+    print: "Imprimir / PDF",
+    bothEditions: "Ambas ediciones festivas",
+    panelTitle: "Personaliza tu tarjeta",
+    panelSubtitle:
+      "Elige el logotipo, el importe y la dedicatoria — los cambios se reflejan al instante.",
+    brandLabel: "Línea de marca",
+    amountLabel: "Importe (€)",
+    customAmountPlaceholder: "Importe personalizado (10–5000)",
+    recipientLabel: "Para",
+    recipientPlaceholder: "Nombre del destinatario",
+    senderLabel: "De",
+    senderPlaceholder: "Tu nombre",
+    noteLabel: "Dedicatoria manuscrita (reverso)",
+    notePlaceholder: "Unas palabras para quien la recibe…",
+    errors: {
+      empty: "Indica el importe de la tarjeta",
+      invalid: "Introduce un número entero sin símbolos",
+      range: (min: number, max: number) => `El importe debe estar entre €${min} y €${max}`,
+    },
   },
-};
+} as const;
 
 export const NUA_SUB_BRANDS: NuaSubBrand[] = [
   { id: "main", label: "nua.", subtitle: null },
@@ -97,20 +130,10 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
   christmas: {
     id: "christmas",
     tabLabel: "Christmas",
-    copy: {
-      en: {
-        seasonLabel: "Merry Christmas",
-        cardHeadline: "Gift of art & feeling",
-        poeticLine: "something soft is still something real",
-        defaultNote: "May beauty find you in quiet moments.",
-      },
-      es: {
-        seasonLabel: "Feliz Navidad",
-        cardHeadline: "Un regalo de arte y emoción",
-        poeticLine: "algo suave sigue siendo algo real",
-        defaultNote: "Que la belleza te encuentre en los momentos de calma.",
-      },
-    },
+    seasonLabel: "Merry Christmas",
+    cardHeadline: "Gift of art & feeling",
+    poeticLine: "something soft is still something real",
+    defaultNote: "May beauty find you in quiet moments.",
     moodLabel: "Passionate, Bold",
     artwork: christmasArt,
     codePrefix: "NUA-XMAS",
@@ -130,20 +153,10 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
   newyear: {
     id: "newyear",
     tabLabel: "New Year",
-    copy: {
-      en: {
-        seasonLabel: "Happy New Year",
-        cardHeadline: "Change the space. Change the year.",
-        poeticLine: "a new study in sensation",
-        defaultNote: "For a year filled with light, art and stillness.",
-      },
-      es: {
-        seasonLabel: "Feliz Año Nuevo",
-        cardHeadline: "Cambia el espacio. Cambia el año.",
-        poeticLine: "un nuevo estudio de las sensaciones",
-        defaultNote: "Por un año lleno de luz, arte y calma.",
-      },
-    },
+    seasonLabel: "Happy New Year",
+    cardHeadline: "Change the space. Change the year.",
+    poeticLine: "a new study in sensation",
+    defaultNote: "For a year filled with light, art and stillness.",
     moodLabel: "Melancholic, Dramatic",
     artwork: newYearArt,
     codePrefix: "NUA-2027",
@@ -165,27 +178,30 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
 export const DEFAULT_CARD_STATE: GiftCardState = {
   edition: "christmas",
   subBrand: "store",
-  language: "en",
   amount: 100,
   recipient: "Elena",
   sender: "Aleksandra",
-  note: HOLIDAY_EDITIONS.christmas.copy.en.defaultNote,
+  note: HOLIDAY_EDITIONS.christmas.defaultNote,
   cardCode: "NUA-XMAS-0426",
 };
 
-export function validateAmountInput(raw: string): { value: number | null; error: string | null } {
+export function validateAmountInput(
+  raw: string,
+  lang: SiteLanguage = "en",
+): { value: number | null; error: string | null } {
+  const errors = SITE_COPY[lang].errors;
   const trimmed = raw.trim();
   if (!trimmed) {
-    return { value: null, error: "Укажите номинал карты" };
+    return { value: null, error: errors.empty };
   }
   if (!/^\d+$/.test(trimmed)) {
-    return { value: null, error: "Введите целое число без символов" };
+    return { value: null, error: errors.invalid };
   }
   const num = Number(trimmed);
   if (num < MIN_AMOUNT || num > MAX_AMOUNT) {
     return {
       value: null,
-      error: `Допустимый номинал от €${MIN_AMOUNT} до €${MAX_AMOUNT}`,
+      error: errors.range(MIN_AMOUNT, MAX_AMOUNT),
     };
   }
   return { value: num, error: null };
@@ -200,6 +216,7 @@ export function formatEuro(amount: number): string {
 }
 
 const STORAGE_KEY = "nua-holiday-gift-card-v1";
+const SITE_LANG_KEY = "nua-site-lang-v1";
 
 export function loadSavedCardState(): GiftCardState | null {
   try {
@@ -212,7 +229,6 @@ export function loadSavedCardState(): GiftCardState | null {
       parsed.amount >= MIN_AMOUNT &&
       parsed.amount <= MAX_AMOUNT
     ) {
-      const language: CardLanguage = parsed.language === "es" ? "es" : "en";
       return {
         edition: parsed.edition,
         subBrand:
@@ -222,14 +238,13 @@ export function loadSavedCardState(): GiftCardState | null {
           parsed.subBrand === "community"
             ? parsed.subBrand
             : DEFAULT_CARD_STATE.subBrand,
-        language,
         amount: parsed.amount,
         recipient: typeof parsed.recipient === "string" ? parsed.recipient : DEFAULT_CARD_STATE.recipient,
         sender: typeof parsed.sender === "string" ? parsed.sender : DEFAULT_CARD_STATE.sender,
         note:
           typeof parsed.note === "string"
             ? parsed.note
-            : HOLIDAY_EDITIONS[parsed.edition].copy[language].defaultNote,
+            : HOLIDAY_EDITIONS[parsed.edition].defaultNote,
         cardCode:
           typeof parsed.cardCode === "string" && parsed.cardCode.trim()
             ? parsed.cardCode
@@ -245,6 +260,23 @@ export function loadSavedCardState(): GiftCardState | null {
 export function saveCardState(state: GiftCardState): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function loadSavedSiteLanguage(): SiteLanguage {
+  try {
+    const raw = window.localStorage.getItem(SITE_LANG_KEY);
+    return raw === "es" ? "es" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+export function saveSiteLanguage(lang: SiteLanguage): void {
+  try {
+    window.localStorage.setItem(SITE_LANG_KEY, lang);
   } catch {
     // ignore storage quota errors
   }
