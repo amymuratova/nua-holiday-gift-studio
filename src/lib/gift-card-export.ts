@@ -1,5 +1,6 @@
 import { getNuaLogoSvg } from "@/components/NuaLogo";
 import {
+  CARD_LABELS,
   HOLIDAY_EDITIONS,
   formatEuro,
   type GiftCardState,
@@ -67,6 +68,8 @@ export async function downloadGiftCardPng(
   await document.fonts.ready;
 
   const edition = HOLIDAY_EDITIONS[state.edition];
+  const copy = edition.copy[state.language];
+  const labels = CARD_LABELS[state.language];
   const canvas = document.createElement("canvas");
   canvas.width = CARD_W;
   canvas.height = CARD_H;
@@ -90,7 +93,7 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = edition.frontAccentHex;
     ctx.font = '600 28px "Source Sans 3", sans-serif';
-    ctx.fillText("GIFT CARD", 112, 134);
+    ctx.fillText(labels.giftCard, 112, 134);
 
     const logoTargetH = state.subBrand === "main" ? 156 : 250;
     const logoTargetW = (logoImg.width / logoImg.height) * logoTargetH;
@@ -98,7 +101,7 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = "rgba(241, 239, 232, 0.88)";
     ctx.font = 'italic 400 44px "Alegreya", Georgia, serif';
-    ctx.fillText(edition.poeticLine, 112, 665);
+    ctx.fillText(copy.poeticLine, 112, 665);
 
     ctx.strokeStyle = "rgba(241, 239, 232, 0.28)";
     ctx.lineWidth = 2;
@@ -109,7 +112,7 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = "rgba(241, 239, 232, 0.72)";
     ctx.font = '600 26px "Source Sans 3", sans-serif';
-    ctx.fillText(edition.cardHeadline.toUpperCase(), 112, 926);
+    ctx.fillText(copy.cardHeadline.toUpperCase(), 112, 926);
 
     ctx.fillStyle = "#F1EFE8";
     ctx.font = '500 84px "Alegreya", Georgia, serif';
@@ -131,7 +134,7 @@ export async function downloadGiftCardPng(
     ctx.textAlign = "right";
     ctx.fillStyle = edition.backAccentHex;
     ctx.font = '600 26px "Source Sans 3", sans-serif';
-    ctx.fillText(edition.seasonLabel.toUpperCase(), CARD_W - 116, 148);
+    ctx.fillText(copy.seasonLabel.toUpperCase(), CARD_W - 116, 148);
     ctx.textAlign = "left";
 
     const mutedInk =
@@ -139,8 +142,8 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = mutedInk;
     ctx.font = '600 24px "Source Sans 3", sans-serif';
-    ctx.fillText("TO", 116, 360);
-    ctx.fillText("FROM", 960, 360);
+    ctx.fillText(labels.to.toUpperCase(), 116, 360);
+    ctx.fillText(labels.from.toUpperCase(), 960, 360);
 
     ctx.fillStyle = edition.backTextHex;
     ctx.font = '500 48px "Alegreya", Georgia, serif';
@@ -157,7 +160,7 @@ export async function downloadGiftCardPng(
     ctx.lineTo(CARD_W - 116, 456);
     ctx.stroke();
 
-    const noteText = state.note.trim() || edition.defaultNote;
+    const noteText = state.note.trim() || copy.defaultNote;
     ctx.fillStyle = edition.backAccentHex;
     ctx.font = `400 54px ${pickHandFont(noteText)}`;
     drawWrappedText(ctx, noteText, 116, 610, CARD_W - 232, 82, 3);
@@ -171,7 +174,7 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = mutedInk;
     ctx.font = '400 26px "Source Sans 3", sans-serif';
-    ctx.fillText("Valid for originals, prints, lifestyle objects & events.", 116, 956);
+    ctx.fillText(labels.validFor, 116, 956);
     ctx.fillText("Carrer del Brosolí, 6, Barcelona · artbynua.com · @artbynua", 116, 998);
 
     ctx.textAlign = "right";
@@ -180,12 +183,12 @@ export async function downloadGiftCardPng(
     ctx.fillText(state.cardCode, CARD_W - 116, 962);
     ctx.fillStyle = mutedInk;
     ctx.font = '400 22px "Source Sans 3", sans-serif';
-    ctx.fillText("GIFT VOUCHER CODE", CARD_W - 116, 998);
+    ctx.fillText(labels.voucherCode.toUpperCase(), CARD_W - 116, 998);
     ctx.textAlign = "left";
   }
 
   const link = document.createElement("a");
-  link.download = `nua-gift-card-${state.edition}-${side}.png`;
+  link.download = `nua-gift-card-${state.edition}-${state.language}-${side}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 }

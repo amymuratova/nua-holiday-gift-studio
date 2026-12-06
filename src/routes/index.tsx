@@ -5,6 +5,7 @@ import { GiftCardBack, GiftCardFront, GiftCardPreview } from "@/components/GiftC
 import { NuaLogo } from "@/components/NuaLogo";
 import { downloadGiftCardPng } from "@/lib/gift-card-export";
 import {
+  CARD_LANGUAGES,
   DEFAULT_CARD_STATE,
   HOLIDAY_EDITIONS,
   NUA_SUB_BRANDS,
@@ -13,6 +14,7 @@ import {
   loadSavedCardState,
   saveCardState,
   validateAmountInput,
+  type CardLanguage,
   type GiftCardState,
   type HolidayEditionId,
   type NuaSubBrandId,
@@ -67,13 +69,25 @@ function HolidayGiftCardStudio() {
 
   const handleEditionChange = (nextEdition: HolidayEditionId) => {
     setCard((prev) => {
-      const prevDefault = HOLIDAY_EDITIONS[prev.edition].defaultNote;
+      const prevDefault = HOLIDAY_EDITIONS[prev.edition].copy[prev.language].defaultNote;
       const shouldSwapNote = !prev.note.trim() || prev.note === prevDefault;
       return {
         ...prev,
         edition: nextEdition,
-        note: shouldSwapNote ? HOLIDAY_EDITIONS[nextEdition].defaultNote : prev.note,
+        note: shouldSwapNote ? HOLIDAY_EDITIONS[nextEdition].copy[prev.language].defaultNote : prev.note,
         cardCode: formatCardCode(nextEdition),
+      };
+    });
+  };
+
+  const handleLanguageChange = (nextLang: CardLanguage) => {
+    setCard((prev) => {
+      const prevDefault = HOLIDAY_EDITIONS[prev.edition].copy[prev.language].defaultNote;
+      const shouldSwapNote = !prev.note.trim() || prev.note === prevDefault;
+      return {
+        ...prev,
+        language: nextLang,
+        note: shouldSwapNote ? HOLIDAY_EDITIONS[prev.edition].copy[nextLang].defaultNote : prev.note,
       };
     });
   };
@@ -257,6 +271,28 @@ function HolidayGiftCardStudio() {
 
             <div className="space-y-2">
               <label className="text-xs font-semibold tracking-[0.16em] uppercase text-muted-foreground">
+                Язык карты
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {CARD_LANGUAGES.map((lang) => (
+                  <button
+                    key={lang.id}
+                    type="button"
+                    onClick={() => handleLanguageChange(lang.id)}
+                    className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
+                      card.language === lang.id
+                        ? "border-foreground bg-primary text-primary-foreground"
+                        : "border-border bg-background text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    {lang.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-semibold tracking-[0.16em] uppercase text-muted-foreground">
                 Направление бренда
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -368,25 +404,6 @@ function HolidayGiftCardStudio() {
                 placeholder="Тёплые слова для получателя…"
                 className="w-full resize-none rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:border-ring focus:outline-none"
               />
-            </div>
-
-            <div className="border-t border-border pt-4">
-              <p className="mb-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-muted-foreground">
-                Палитра брендбука ({activeEdition.tabLabel})
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {activeEdition.swatches.map((swatch) => (
-                  <div
-                    key={swatch.name}
-                    className="flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-[11px]"
-                  >
-                    <span
-                      className={`h-3 w-3 rounded-full border border-foreground/15 ${swatch.tokenClass}`}
-                    />
-                    <span className="font-medium">{swatch.name}</span>
-                  </div>
-                ))}
-              </div>
             </div>
           </aside>
         </div>

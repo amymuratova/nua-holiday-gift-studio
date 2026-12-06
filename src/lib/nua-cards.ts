@@ -5,6 +5,23 @@ export type HolidayEditionId = "christmas" | "newyear";
 
 export type NuaSubBrandId = "main" | "gallery" | "store" | "community";
 
+export type CardLanguage = "en" | "es";
+
+export interface EditionCopy {
+  seasonLabel: string;
+  cardHeadline: string;
+  poeticLine: string;
+  defaultNote: string;
+}
+
+export interface CardLabels {
+  giftCard: string;
+  to: string;
+  from: string;
+  validFor: string;
+  voucherCode: string;
+}
+
 export interface NuaSubBrand {
   id: NuaSubBrandId;
   label: string;
@@ -20,10 +37,7 @@ export interface PaletteSwatch {
 export interface HolidayEdition {
   id: HolidayEditionId;
   tabLabel: string;
-  seasonLabel: string;
-  cardHeadline: string;
-  poeticLine: string;
-  defaultNote: string;
+  copy: Record<CardLanguage, EditionCopy>;
   moodLabel: string;
   artwork: string;
   codePrefix: string;
@@ -38,12 +52,35 @@ export interface HolidayEdition {
 export interface GiftCardState {
   edition: HolidayEditionId;
   subBrand: NuaSubBrandId;
+  language: CardLanguage;
   amount: number;
   recipient: string;
   sender: string;
   note: string;
   cardCode: string;
 }
+
+export const CARD_LANGUAGES: { id: CardLanguage; label: string }[] = [
+  { id: "en", label: "English" },
+  { id: "es", label: "Español" },
+];
+
+export const CARD_LABELS: Record<CardLanguage, CardLabels> = {
+  en: {
+    giftCard: "GIFT CARD",
+    to: "To",
+    from: "From",
+    validFor: "Originals · prints · gifts · lifestyle objects",
+    voucherCode: "Voucher Code",
+  },
+  es: {
+    giftCard: "TARJETA REGALO",
+    to: "Para",
+    from: "De",
+    validFor: "Originales · láminas · regalos · objetos de diseño",
+    voucherCode: "Código de tarjeta",
+  },
+};
 
 export const NUA_SUB_BRANDS: NuaSubBrand[] = [
   { id: "main", label: "nua.", subtitle: null },
@@ -60,10 +97,20 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
   christmas: {
     id: "christmas",
     tabLabel: "Christmas",
-    seasonLabel: "Merry Christmas",
-    cardHeadline: "Gift of art & feeling",
-    poeticLine: "something soft is still something real",
-    defaultNote: "May beauty find you in quiet moments.",
+    copy: {
+      en: {
+        seasonLabel: "Merry Christmas",
+        cardHeadline: "Gift of art & feeling",
+        poeticLine: "something soft is still something real",
+        defaultNote: "May beauty find you in quiet moments.",
+      },
+      es: {
+        seasonLabel: "Feliz Navidad",
+        cardHeadline: "Un regalo de arte y emoción",
+        poeticLine: "algo suave sigue siendo algo real",
+        defaultNote: "Que la belleza te encuentre en los momentos de calma.",
+      },
+    },
     moodLabel: "Passionate, Bold",
     artwork: christmasArt,
     codePrefix: "NUA-XMAS",
@@ -83,10 +130,20 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
   newyear: {
     id: "newyear",
     tabLabel: "New Year",
-    seasonLabel: "Happy New Year",
-    cardHeadline: "Change the space. Change the year.",
-    poeticLine: "a new study in sensation",
-    defaultNote: "For a year filled with light, art and stillness.",
+    copy: {
+      en: {
+        seasonLabel: "Happy New Year",
+        cardHeadline: "Change the space. Change the year.",
+        poeticLine: "a new study in sensation",
+        defaultNote: "For a year filled with light, art and stillness.",
+      },
+      es: {
+        seasonLabel: "Feliz Año Nuevo",
+        cardHeadline: "Cambia el espacio. Cambia el año.",
+        poeticLine: "un nuevo estudio de las sensaciones",
+        defaultNote: "Por un año lleno de luz, arte y calma.",
+      },
+    },
     moodLabel: "Melancholic, Dramatic",
     artwork: newYearArt,
     codePrefix: "NUA-2027",
@@ -108,10 +165,11 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
 export const DEFAULT_CARD_STATE: GiftCardState = {
   edition: "christmas",
   subBrand: "store",
+  language: "en",
   amount: 100,
   recipient: "Elena",
   sender: "Aleksandra",
-  note: HOLIDAY_EDITIONS.christmas.defaultNote,
+  note: HOLIDAY_EDITIONS.christmas.copy.en.defaultNote,
   cardCode: "NUA-XMAS-0426",
 };
 
@@ -154,6 +212,7 @@ export function loadSavedCardState(): GiftCardState | null {
       parsed.amount >= MIN_AMOUNT &&
       parsed.amount <= MAX_AMOUNT
     ) {
+      const language: CardLanguage = parsed.language === "es" ? "es" : "en";
       return {
         edition: parsed.edition,
         subBrand:
@@ -163,10 +222,14 @@ export function loadSavedCardState(): GiftCardState | null {
           parsed.subBrand === "community"
             ? parsed.subBrand
             : DEFAULT_CARD_STATE.subBrand,
+        language,
         amount: parsed.amount,
         recipient: typeof parsed.recipient === "string" ? parsed.recipient : DEFAULT_CARD_STATE.recipient,
         sender: typeof parsed.sender === "string" ? parsed.sender : DEFAULT_CARD_STATE.sender,
-        note: typeof parsed.note === "string" ? parsed.note : HOLIDAY_EDITIONS[parsed.edition].defaultNote,
+        note:
+          typeof parsed.note === "string"
+            ? parsed.note
+            : HOLIDAY_EDITIONS[parsed.edition].copy[language].defaultNote,
         cardCode:
           typeof parsed.cardCode === "string" && parsed.cardCode.trim()
             ? parsed.cardCode

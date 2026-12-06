@@ -1,5 +1,5 @@
 import { NuaHandFlourish, NuaLogo } from "@/components/NuaLogo";
-import { HOLIDAY_EDITIONS, formatEuro, type GiftCardState } from "@/lib/nua-cards";
+import { CARD_LABELS, HOLIDAY_EDITIONS, formatEuro, type GiftCardState } from "@/lib/nua-cards";
 
 interface GiftCardPreviewProps {
   state: GiftCardState;
@@ -9,6 +9,8 @@ interface GiftCardPreviewProps {
 
 export function GiftCardFront({ state }: { state: GiftCardState }) {
   const edition = HOLIDAY_EDITIONS[state.edition];
+  const copy = edition.copy[state.language];
+  const labels = CARD_LABELS[state.language];
   const isChristmas = state.edition === "christmas";
 
   return (
@@ -32,21 +34,21 @@ export function GiftCardFront({ state }: { state: GiftCardState }) {
               isChristmas ? "text-nua-lemon" : "text-nua-aquamarine"
             }`}
           >
-            GIFT CARD
+            {labels.giftCard}
           </p>
         </div>
 
         <div className="max-w-[66%] space-y-2 sm:space-y-3">
           <NuaLogo subBrand={state.subBrand} size="lg" className="text-nua-statue" />
           <p className="font-serif text-sm italic leading-snug text-nua-statue/90 sm:text-lg">
-            {edition.poeticLine}
+            {copy.poeticLine}
           </p>
         </div>
 
         <div className="flex items-end justify-between gap-3 border-t border-nua-statue/25 pt-3 sm:pt-4">
           <div>
             <p className="text-[9px] font-medium tracking-[0.2em] uppercase text-nua-statue/70 sm:text-[11px]">
-              {edition.cardHeadline}
+              {copy.cardHeadline}
             </p>
             <p className="font-serif text-2xl font-medium leading-none tracking-tight text-nua-statue sm:text-4xl">
               {formatEuro(state.amount)}
@@ -60,8 +62,10 @@ export function GiftCardFront({ state }: { state: GiftCardState }) {
 
 export function GiftCardBack({ state }: { state: GiftCardState }) {
   const edition = HOLIDAY_EDITIONS[state.edition];
+  const copy = edition.copy[state.language];
+  const labels = CARD_LABELS[state.language];
   const isChristmas = state.edition === "christmas";
-  const noteText = state.note.trim() || edition.defaultNote;
+  const noteText = state.note.trim() || copy.defaultNote;
 
   return (
     <div
@@ -82,7 +86,7 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
                 isChristmas ? "text-nua-baroque" : "text-nua-aquamarine"
               }`}
             >
-              {edition.seasonLabel}
+              {copy.seasonLabel}
             </p>
           </div>
         </div>
@@ -93,7 +97,9 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
               isChristmas ? "border-nua-dark/20" : "border-nua-statue/20"
             }`}
           >
-            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">To</p>
+            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">
+              {labels.to}
+            </p>
             <p className="truncate font-serif text-sm font-medium sm:text-lg">
               {state.recipient.trim() || "—"}
             </p>
@@ -103,7 +109,9 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
               isChristmas ? "border-nua-dark/20" : "border-nua-statue/20"
             }`}
           >
-            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">From</p>
+            <p className="text-[9px] font-semibold tracking-[0.18em] uppercase opacity-55">
+              {labels.from}
+            </p>
             <p className="truncate font-serif text-sm font-medium sm:text-lg">
               {state.sender.trim() || "—"}
             </p>
@@ -131,12 +139,14 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
           }`}
         >
           <div className="opacity-65">
-            <p>Originals · prints · gifts · lifestyle objects</p>
+            <p>{labels.validFor}</p>
             <p>Carrer del Brosolí, 6, Barcelona · artbynua.com</p>
           </div>
           <div className="shrink-0 text-right">
             <p className="font-semibold tracking-[0.14em]">{state.cardCode}</p>
-            <p className="text-[8px] tracking-[0.16em] uppercase opacity-55">Voucher Code</p>
+            <p className="text-[8px] tracking-[0.16em] uppercase opacity-55">
+              {labels.voucherCode}
+            </p>
           </div>
         </div>
       </div>
