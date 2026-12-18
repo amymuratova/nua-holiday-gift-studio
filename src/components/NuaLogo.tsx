@@ -1,14 +1,8 @@
-import nuaCommunitySvg from "@/assets/logos/nua-community.svg?raw";
 import nuaGallerySvg from "@/assets/logos/nua-gallery.svg?raw";
-import nuaMainSvg from "@/assets/logos/nua-main.svg?raw";
-import nuaStoreSvg from "@/assets/logos/nua-store.svg?raw";
 import { NUA_SUB_BRANDS, type NuaSubBrandId } from "@/lib/nua-cards";
 
 const LOGO_SVG_MAP: Record<NuaSubBrandId, string> = {
-  main: nuaMainSvg,
   gallery: nuaGallerySvg,
-  store: nuaStoreSvg,
-  community: nuaCommunitySvg,
 };
 
 export function getNuaLogoSvg(subBrand: NuaSubBrandId, fillHex: string): string {
@@ -22,14 +16,14 @@ interface NuaLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { main: "h-5", sub: "h-9" },
-  md: { main: "h-8", sub: "h-12" },
-  lg: { main: "h-10 sm:h-12", sub: "h-16 sm:h-[5.25rem]" },
+  sm: "h-9",
+  md: "h-12",
+  lg: "h-16 sm:h-[5.25rem]",
 } as const;
 
-export function NuaLogo({ subBrand = "main", size = "md", className = "" }: NuaLogoProps) {
+export function NuaLogo({ subBrand = "gallery", size = "md", className = "" }: NuaLogoProps) {
   const brand = NUA_SUB_BRANDS.find((item) => item.id === subBrand);
-  const heightClass = subBrand === "main" ? SIZE_MAP[size].main : SIZE_MAP[size].sub;
+  const heightClass = SIZE_MAP[size];
   const rawSvg = LOGO_SVG_MAP[subBrand].replace(
     "<svg ",
     `<svg class="${heightClass} w-auto block" role="img" aria-label="${brand?.label ?? "nua."}" `,

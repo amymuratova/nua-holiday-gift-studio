@@ -3,7 +3,7 @@ import newYearArt from "@/assets/nua-newyear-art.png";
 
 export type HolidayEditionId = "christmas" | "newyear";
 
-export type NuaSubBrandId = "main" | "gallery" | "store" | "community";
+export type NuaSubBrandId = "gallery";
 
 export type SiteLanguage = "en" | "es";
 
@@ -64,8 +64,7 @@ export const SITE_COPY = {
     print: "Print / PDF",
     bothEditions: "Both holiday editions",
     panelTitle: "Personalize your card",
-    panelSubtitle: "Choose the brand lockup, amount, and note — changes appear live on the card.",
-    brandLabel: "Brand lockup",
+    panelSubtitle: "Choose the amount and note — changes appear live on the card.",
     amountLabel: "Amount (€)",
     customAmountPlaceholder: "Custom amount (10–5000)",
     recipientLabel: "To",
@@ -97,8 +96,7 @@ export const SITE_COPY = {
     bothEditions: "Ambas ediciones festivas",
     panelTitle: "Personaliza tu tarjeta",
     panelSubtitle:
-      "Elige el logotipo, el importe y la dedicatoria — los cambios se reflejan al instante.",
-    brandLabel: "Línea de marca",
+      "Elige el importe y la dedicatoria — los cambios se reflejan al instante.",
     amountLabel: "Importe (€)",
     customAmountPlaceholder: "Importe personalizado (10–5000)",
     recipientLabel: "Para",
@@ -116,11 +114,11 @@ export const SITE_COPY = {
 } as const;
 
 export const NUA_SUB_BRANDS: NuaSubBrand[] = [
-  { id: "main", label: "nua.", subtitle: null },
   { id: "gallery", label: "nua. art gallery", subtitle: "art gallery" },
-  { id: "store", label: "nua. concept store", subtitle: "concept store" },
-  { id: "community", label: "nua. community", subtitle: "community" },
 ];
+
+export const PRODUCT_LINE =
+  "Originals · prints · workshops · jewelry · lifestyle objects";
 
 export const PRESET_AMOUNTS = [50, 100, 150, 250] as const;
 export const MIN_AMOUNT = 10;
@@ -177,7 +175,7 @@ export const HOLIDAY_EDITIONS: Record<HolidayEditionId, HolidayEdition> = {
 
 export const DEFAULT_CARD_STATE: GiftCardState = {
   edition: "christmas",
-  subBrand: "store",
+  subBrand: "gallery",
   amount: 100,
   recipient: "Elena",
   sender: "Aleksandra",
@@ -231,13 +229,7 @@ export function loadSavedCardState(): GiftCardState | null {
     ) {
       return {
         edition: parsed.edition,
-        subBrand:
-          parsed.subBrand === "main" ||
-          parsed.subBrand === "gallery" ||
-          parsed.subBrand === "store" ||
-          parsed.subBrand === "community"
-            ? parsed.subBrand
-            : DEFAULT_CARD_STATE.subBrand,
+        subBrand: "gallery",
         amount: parsed.amount,
         recipient: typeof parsed.recipient === "string" ? parsed.recipient : DEFAULT_CARD_STATE.recipient,
         sender: typeof parsed.sender === "string" ? parsed.sender : DEFAULT_CARD_STATE.sender,

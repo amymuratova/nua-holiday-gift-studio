@@ -1,6 +1,7 @@
 import { getNuaLogoSvg } from "@/components/NuaLogo";
 import {
   HOLIDAY_EDITIONS,
+  PRODUCT_LINE,
   formatEuro,
   type GiftCardState,
 } from "@/lib/nua-cards";
@@ -92,9 +93,9 @@ export async function downloadGiftCardPng(
     ctx.font = '600 28px "Source Sans 3", sans-serif';
     ctx.fillText("GIFT CARD", 112, 134);
 
-    const logoTargetH = state.subBrand === "main" ? 156 : 250;
+    const logoTargetH = 250;
     const logoTargetW = (logoImg.width / logoImg.height) * logoTargetH;
-    ctx.drawImage(logoImg, 112, state.subBrand === "main" ? 380 : 340, logoTargetW, logoTargetH);
+    ctx.drawImage(logoImg, 112, 340, logoTargetW, logoTargetH);
 
     ctx.fillStyle = "rgba(241, 239, 232, 0.88)";
     ctx.font = 'italic 400 44px "Alegreya", Georgia, serif';
@@ -124,7 +125,7 @@ export async function downloadGiftCardPng(
     ctx.lineWidth = 3;
     ctx.strokeRect(56, 56, CARD_W - 112, CARD_H - 112);
 
-    const backLogoH = state.subBrand === "main" ? 72 : 124;
+    const backLogoH = 124;
     const backLogoW = (logoImg.width / logoImg.height) * backLogoH;
     ctx.drawImage(logoImg, 116, 114, backLogoW, backLogoH);
 
@@ -171,7 +172,7 @@ export async function downloadGiftCardPng(
 
     ctx.fillStyle = mutedInk;
     ctx.font = '400 26px "Source Sans 3", sans-serif';
-    ctx.fillText("Originals · prints · gifts · lifestyle objects", 116, 956);
+    ctx.fillText(PRODUCT_LINE, 116, 956);
     ctx.fillText("Carrer del Brosolí, 6, Barcelona · artbynua.com · @artbynua", 116, 998);
 
     ctx.textAlign = "right";

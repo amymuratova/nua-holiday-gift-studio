@@ -1,5 +1,10 @@
 import { NuaHandFlourish, NuaLogo } from "@/components/NuaLogo";
-import { HOLIDAY_EDITIONS, formatEuro, type GiftCardState } from "@/lib/nua-cards";
+import {
+  HOLIDAY_EDITIONS,
+  PRODUCT_LINE,
+  formatEuro,
+  type GiftCardState,
+} from "@/lib/nua-cards";
 
 interface GiftCardPreviewProps {
   state: GiftCardState;
@@ -132,7 +137,7 @@ export function GiftCardBack({ state }: { state: GiftCardState }) {
           }`}
         >
           <div className="opacity-65">
-            <p>Originals · prints · gifts · lifestyle objects</p>
+            <p>{PRODUCT_LINE}</p>
             <p>Carrer del Brosolí, 6, Barcelona · artbynua.com</p>
           </div>
           <div className="shrink-0 text-right">

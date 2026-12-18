@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_CARD_STATE,
   MAX_AMOUNT,
   MIN_AMOUNT,
+  NUA_SUB_BRANDS,
+  PRODUCT_LINE,
   formatCardCode,
   validateAmountInput,
 } from "@/lib/nua-cards";
@@ -26,5 +29,21 @@ describe("formatCardCode", () => {
   it("uses edition-specific prefixes for Christmas and New Year", () => {
     expect(formatCardCode("christmas", "0426")).toBe("NUA-XMAS-0426");
     expect(formatCardCode("newyear", "0426")).toBe("NUA-2027-0426");
+  });
+});
+
+describe("brand lockup", () => {
+  it("offers only the nua. art gallery logo", () => {
+    expect(NUA_SUB_BRANDS.map((brand) => brand.id)).toEqual(["gallery"]);
+    expect(DEFAULT_CARD_STATE.subBrand).toBe("gallery");
+  });
+});
+
+describe("PRODUCT_LINE", () => {
+  it("lists workshops and jewelry and drops gifts", () => {
+    expect(PRODUCT_LINE).toBe(
+      "Originals · prints · workshops · jewelry · lifestyle objects",
+    );
+    expect(PRODUCT_LINE.toLowerCase()).not.toContain("gifts");
   });
 });

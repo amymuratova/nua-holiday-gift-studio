@@ -7,7 +7,6 @@ import { downloadGiftCardPng } from "@/lib/gift-card-export";
 import {
   DEFAULT_CARD_STATE,
   HOLIDAY_EDITIONS,
-  NUA_SUB_BRANDS,
   PRESET_AMOUNTS,
   SITE_COPY,
   formatCardCode,
@@ -18,7 +17,6 @@ import {
   validateAmountInput,
   type GiftCardState,
   type HolidayEditionId,
-  type NuaSubBrandId,
   type SiteLanguage,
 } from "@/lib/nua-cards";
 
@@ -29,13 +27,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Personalize and export nua. Art Gallery & Concept Store Christmas and New Year gift cards.",
+          "Personalize and export nua. Art Gallery Christmas and New Year gift cards.",
       },
       { property: "og:title", content: "nua. — Christmas & New Year Gift Cards" },
       {
         property: "og:description",
         content:
-          "Personalize and export nua. Art Gallery & Concept Store Christmas and New Year gift cards.",
+          "Personalize and export nua. Art Gallery Christmas and New Year gift cards.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -97,10 +95,6 @@ function HolidayGiftCardStudio() {
     if (amountError) {
       setAmountError(validateAmountInput(amountInput, nextLang).error);
     }
-  };
-
-  const handleSubBrandChange = (subBrand: NuaSubBrandId) => {
-    setCard((prev) => ({ ...prev, subBrand }));
   };
 
   const handlePresetAmount = (amount: number) => {
@@ -288,28 +282,6 @@ function HolidayGiftCardStudio() {
             <div>
               <h2 className="font-serif text-2xl font-medium">{t.panelTitle}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{t.panelSubtitle}</p>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-xs font-semibold tracking-[0.16em] uppercase text-muted-foreground">
-                {t.brandLabel}
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {NUA_SUB_BRANDS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSubBrandChange(item.id)}
-                    className={`rounded-lg border px-3 py-2 text-left text-sm transition-colors ${
-                      card.subBrand === item.id
-                        ? "border-foreground bg-primary text-primary-foreground"
-                        : "border-border bg-background text-foreground hover:bg-muted"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
             </div>
 
             <div className="space-y-2">
